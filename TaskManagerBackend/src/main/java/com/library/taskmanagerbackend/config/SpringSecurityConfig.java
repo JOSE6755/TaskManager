@@ -19,7 +19,7 @@ public class SpringSecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(authorizeRequests ->{
-          authorizeRequests.requestMatchers("/users").permitAll().anyRequest().authenticated();
+          authorizeRequests.requestMatchers("/users/**").permitAll().anyRequest().authenticated();
         }).csrf(csrf -> csrf.disable())
                 .sessionManagement(management -> management.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
