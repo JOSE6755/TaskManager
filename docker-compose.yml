@@ -1,0 +1,17 @@
+name: taskmanager
+
+services:
+  db:
+    image: postgres:alpine
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: pruebas12345
+    volumes:
+      - type: volume
+        source: db-data
+        target: /var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  db-data:
